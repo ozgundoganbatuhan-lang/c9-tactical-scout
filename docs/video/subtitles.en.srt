@@ -1,0 +1,162 @@
+1
+00:00:00,200 --> 00:00:03,684
+Scouting tools tell you what a team does.
+
+2
+00:00:03,684 --> 00:00:07,604
+This one also tells you how sure to be:
+
+3
+00:00:07,604 --> 00:00:17,187
+every card shows the rounds behind it, how
+it compares with the league, and whether
+it still holds in their latest maps.
+
+4
+00:00:17,187 --> 00:00:19,800
+All from the official GRID data.
+
+5
+00:00:20,200 --> 00:00:21,877
+MIBR on Icebox:
+
+6
+00:00:21,877 --> 00:00:24,673
+seven maps, seventy-seven defense rounds.
+
+7
+00:00:24,673 --> 00:00:28,586
+The map is drawn from the data.
+
+8
+00:00:28,586 --> 00:00:35,295
+Cards are ranked by how far a team
+deviates from the league.
+
+9
+00:00:35,295 --> 00:00:36,414
+Top card:
+
+10
+00:00:36,414 --> 00:00:42,005
+a Killjoy turret at Pd1 in forty-three of
+seventy-seven rounds.
+
+11
+00:00:42,005 --> 00:00:43,682
+Other Killjoy teams:
+
+12
+00:00:43,682 --> 00:00:44,800
+twenty-seven percent.
+
+13
+00:00:45,200 --> 00:00:52,770
+Each card ends with a plan for us, built
+from what Cloud9 actually brought:
+
+14
+00:00:52,770 --> 00:00:59,800
+scan it with mitch's Recon Bolt, then
+break it with OXY's Blast Pack.
+
+15
+00:01:00,200 --> 00:01:01,758
+The Operator profiler:
+
+16
+00:01:01,758 --> 00:01:06,951
+MIBR has an Op in thirty-seven of
+seventy-seven defense rounds.
+
+17
+00:01:06,951 --> 00:01:07,989
+But look:
+
+18
+00:01:07,989 --> 00:01:12,663
+in their last three maps, only eight of
+twenty-nine.
+
+19
+00:01:12,663 --> 00:01:18,375
+The season number hides a change, and the
+card says so.
+
+20
+00:01:18,375 --> 00:01:25,646
+On zone O3, aspas takes four of eight
+duels in the first twenty seconds.
+
+21
+00:01:25,646 --> 00:01:29,800
+Small sample, so it is marked as one.
+
+22
+00:01:30,200 --> 00:01:32,286
+Same engine on ourselves:
+
+23
+00:01:32,286 --> 00:01:37,500
+our turret at Pd1 on Haven, forty-seven of
+eighty-one rounds.
+
+24
+00:01:37,500 --> 00:01:40,107
+Opponents can prepare for that.
+
+25
+00:01:40,107 --> 00:01:42,714
+Our Viper wall is hidden:
+
+26
+00:01:42,714 --> 00:01:44,800
+every team casts it.
+
+27
+00:01:45,200 --> 00:01:49,845
+The war room plays their in-game leader.
+
+28
+00:01:49,845 --> 00:01:59,800
+Before the match, Claude answers what-ifs
+through our model's tools, and cites the
+actual rounds.
+
+29
+00:02:00,200 --> 00:02:02,396
+Mid-match, it reads them live.
+
+30
+00:02:02,396 --> 00:02:06,789
+They held Site 2 with the Op and lost
+twice:
+
+31
+00:02:06,789 --> 00:02:10,304
+the read is Site 2 plus Op again.
+
+32
+00:02:10,304 --> 00:02:19,529
+On two thousand rounds it never saw, it
+was right forty-seven percent of the time,
+against forty-one for their season habit.
+
+33
+00:02:19,529 --> 00:02:24,800
+And it tells you how often reads at this
+confidence came true.
+
+34
+00:02:25,200 --> 00:02:34,800
+One click turns the cards into a pre-match
+brief.
+
+35
+00:02:50,200 --> 00:02:53,050
+C9 Tactical Scout:
+
+36
+00:02:53,050 --> 00:02:57,800
+less VOD scrubbing, more prep.
+

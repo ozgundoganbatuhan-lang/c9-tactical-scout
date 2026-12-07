@@ -1,0 +1,26 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+node_modules/
+.env
+synthetic-data/
+*.ndjson
+
+# draft videos and their working notes (local only)
+docs/video/draft/
+
+# JetBrains: commit .idea/ as evidence of IDE use, but not personal state
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.idea/tasks.xml

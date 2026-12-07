@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>C9 Tactical Scout</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 22 L16 6 L28 22%22 fill=%22none%22 stroke=%22%2345bdff%22 stroke-width=%224%22/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#cards">Skip to tendencies</a>
+<div id="synthetic-banner" class="banner" role="status" hidden>SYNTHETIC DEMO DATA: fictional teams and matches generated in the official GRID schema. Clone the official data repo to scout real opponents.</div>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 L16 6 L28 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10 26 L16 18 L22 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" opacity=".55"/></svg>
+    <div><b>Tactical Scout</b><span>VALORANT utility &amp; Operator intelligence</span></div>
+  </div>
+  <div class="mode" role="group" aria-label="Mode">
+    <button data-mode="opponent" class="on" aria-pressed="true">Scout opponent</button>
+    <button data-mode="self" aria-pressed="false">Self-scout</button>
+  </div>
+  <label class="sel"><span id="team-label">Opponent</span><select id="team"></select></label>
+  <label class="sel" id="our-wrap"><span>Our team</span><select id="our"></select></label>
+  <div class="spacer"></div>
+  <span id="source" class="pill"></span>
+  <button id="btn-brief" class="primary">Coach brief</button>
+  <a id="btn-report" class="ghost" target="_blank" rel="noopener">Printable report</a>
+</header>
+
+<section class="hero" aria-label="Scouted team">
+  <div class="hero-id">
+    <p class="kicker" id="hd-kicker">Opponent</p>
+    <h1 id="hd-team">&nbsp;</h1>
+    <p class="hero-facts" id="hd-facts"></p>
+  </div>
+  <div class="pool">
+    <p class="pool-label"><span>Map pool</span><span id="pool-note">maps played in the sample</span></p>
+    <nav id="maps" class="maps" aria-label="Map"></nav>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="filters" aria-label="Filters">
+    <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-body">Filters <span id="filters-count"></span></button>
+    <div class="filters-body" id="filters-body">
+      <section>
+        <h3>Side</h3>
+        <div class="seg" id="side" role="group" aria-label="Side">
+          <button data-v="" class="on" aria-pressed="true">Both</button><button data-v="defender" aria-pressed="false">Defense</button><button data-v="attacker" aria-pressed="false">Attack</button>
+        </div>
+      </section>
+      <section>
+        <h3>Utility class</h3>
+        <div id="classes" class="chips" role="group" aria-label="Utility class"></div>
+      </section>
+      <section>
+        <h3>Who</h3>
+        <select id="player" aria-label="Player"><option value="">All players</option></select>
+        <select id="agent" aria-label="Agent"><option value="">All agents</option></select>
+        <select id="ability" aria-label="Ability"><option value="">All abilities</option></select>
+      </section>
+      <section>
+        <h3>Round time <output id="tlabel"></output></h3>
+        <div class="range2">
+          <input type="range" id="t0" min="-30" max="100" step="5" value="-30" aria-label="from second">
+          <input type="range" id="t1" min="-30" max="100" step="5" value="100" aria-label="to second">
+        </div>
+        <div class="presets"><button data-t="-30,0">Buy phase</button><button data-t="0,20">0-20s</button><button data-t="20,40">20-40s</button><button data-t="40,100">40s+</button><button data-t="-30,100">All</button></div>
+      </section>
+      <section>
+        <h3>Sample</h3>
+        <select id="event" aria-label="Event"><option value="">All events</option></select>
+        <select id="lastn" aria-label="Recent maps"><option value="">All maps</option><option value="5">Last 5 maps</option><option value="10">Last 10 maps</option></select>
+        <label class="check"><input type="checkbox" id="vs-us"> Only matches vs our team</label>
+      </section>
+      <section class="layers">
+        <h3>Layers</h3>
+        <label class="check"><input type="checkbox" id="l-heat" checked> Heat</label>
+        <label class="check"><input type="checkbox" id="l-zones" checked> Zones</label>
+        <label class="check"><input type="checkbox" id="l-aim"> Aim direction</label>
+        <label class="check"><input type="checkbox" id="l-geo" checked> Plant zones &amp; spawns</label>
+      </section>
+    </div>
+  </aside>
+
+  <section class="stage" aria-label="Map">
+    <div class="tabs">
+      <div class="tabset" role="group" aria-label="View">
+        <button data-tab="utility" class="on" aria-pressed="true">Utility placement</button>
+        <button data-tab="operator" aria-pressed="false">Operator profiler</button>
+        <button data-tab="timing" aria-pressed="false">Timing</button>
+        <button data-tab="warroom" aria-pressed="false" class="tab-wr">War room <span class="ai-tag">IGL sim</span></button>
+      </div>
+      <div id="evidence" class="evidence" aria-live="polite"></div>
+    </div>
+    <div class="canvas-wrap">
+      <div class="plate" id="plate">
+        <canvas id="map" width="900" height="900" role="img" aria-label="Map heatmap"></canvas>
+        <div id="pins" class="pins"></div>
+        <div id="wr-pins" class="pins wr-pins" aria-live="polite"></div>
+        <i class="hud tl" aria-hidden="true"></i><i class="hud tr" aria-hidden="true"></i><i class="hud bl" aria-hidden="true"></i><i class="hud br" aria-hidden="true"></i>
+        <div class="plate-title" aria-hidden="true"><b id="plate-map"></b><span id="plate-view"></span></div>
+        <div class="plate-coords" id="coords" aria-hidden="true"></div>
+        <div id="tip" class="tip" hidden></div>
+        <div id="empty" class="empty" hidden></div>
+      </div>
+      <div id="legend" class="legend"></div>
+    </div>
+    <div id="below" class="below"></div>
+  </section>
+
+  <aside class="cards" aria-label="Insights" id="cards-col">
+    <div class="cards-head">
+      <h2>Tendencies <small id="cards-sub"></small></h2>
+      <p>Ranked by deviation from the league baseline. Point at a card to find its zone on the map.</p>
+    </div>
+    <div id="cards" tabindex="-1"></div>
+  </aside>
+</main>
+
+<dialog id="brief" aria-labelledby="brief-title">
+  <form method="dialog" class="sheet-bar">
+    <span id="brief-engine" class="pill"></span>
+    <div class="spacer"></div>
+    <button type="button" class="primary" id="brief-print">Print brief</button>
+    <button class="ghost" aria-label="Close">Close</button>
+  </form>
+  <article class="sheet">
+    <header class="sheet-head">
+      <div>
+        <p class="sheet-kicker">C9 Tactical Scout · scouting report</p>
+        <h2 id="brief-title">Coach brief</h2>
+        <p class="sheet-meta" id="brief-meta"></p>
+      </div>
+      <dl class="sheet-facts" id="brief-facts"></dl>
+    </header>
+    <div class="sheet-grid">
+      <figure class="sheet-map">
+        <div class="sheet-map-box"><img id="brief-map" alt=""><div id="brief-pins" class="pins"></div></div>
+        <figcaption id="brief-cap"></figcaption>
+      </figure>
+      <div id="brief-text" class="sheet-text">Generating...</div>
+    </div>
+    <section class="sheet-ev">
+      <h3>Evidence behind the brief</h3>
+      <div id="brief-cards"></div>
+    </section>
+    <footer class="sheet-foot">Every number comes from the deterministic scouting engine. The language model only rewrites the cards; it receives aggregate card text, never raw match data.</footer>
+  </article>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

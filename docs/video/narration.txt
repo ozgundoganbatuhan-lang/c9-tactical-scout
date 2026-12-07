@@ -1,0 +1,20 @@
+[0:00–0:20] Scouting tools tell you what a team does. This one also tells you how sure to be: every card shows the rounds behind it, how it compares with the league, and whether it still holds in their latest maps. All from the official GRID data.
+
+[0:20–0:45] MIBR on Icebox: seven maps, seventy-seven defense rounds. The map is drawn from the data. Cards are ranked by how far a team deviates from the league. Top card: a Killjoy turret at Pd1 in forty-three of seventy-seven rounds. Other Killjoy teams: twenty-seven percent.
+
+[0:45–1:00] Each card ends with a plan for us, built from what Cloud9 actually brought: scan it with mitch's Recon Bolt, then break it with OXY's Blast Pack.
+
+[1:00–1:30] The Operator profiler: MIBR has an Op in thirty-seven of seventy-seven defense rounds. But look: in their last three maps, only eight of twenty-nine. The season number hides a change, and the card says so. On zone O3, aspas takes four of eight duels in the first twenty seconds. Small sample, so it is marked as one.
+
+[1:30–1:45] Same engine on ourselves: our turret at Pd1 on Haven, forty-seven of eighty-one rounds. Opponents can prepare for that. Our Viper wall is hidden: every team casts it.
+
+[1:45–2:00] The war room plays their in-game leader. Before the match, Claude answers what-ifs through our model's tools, and cites the actual rounds.
+
+[2:00–2:25] Mid-match, it reads them live. They held Site 2 with the Op and lost twice: the read is Site 2 plus Op again. On two thousand rounds it never saw, it was right forty-seven percent of the time, against forty-one for their season habit. And it tells you how often reads at this confidence came true.
+
+[2:25–2:35] One click turns the cards into a pre-match brief.
+
+[2:35–2:50] (JetBrains segment: recorded and subtitled only after the Junie work; see SUBMISSION.md, "Founder fills before submit".)
+
+[2:50–2:58] C9 Tactical Scout: less VOD scrubbing, more prep.
+

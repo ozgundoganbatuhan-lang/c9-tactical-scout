@@ -1,0 +1,5 @@
+zstandard>=0.23     # stream the official .jsonl.zst feeds
+orjson>=3.10        # fast JSON parsing (stdlib json fallback)
+numpy>=1.26         # v2 next-round model (conditional logit, bootstrap)
+anthropic>=0.70     # optional coach brief (Claude Haiku); deterministic fallback without a key
+pytest>=8           # tests
