@@ -8,6 +8,7 @@ Usage:
     python scripts/check_no_grid_data.py            # check staged files (pre-commit mode)
     python scripts/check_no_grid_data.py --all      # check everything git would track
     python scripts/check_no_grid_data.py --install  # install as .git/hooks/pre-commit
+    python scripts/check_no_grid_data.py --dir dist/demo  # check every file in a folder (the static demo export)
 
 Exit code 1 and a list of offending paths if anything looks like GRID data.
 Standard library only, so it runs before the venv exists.
@@ -71,6 +72,24 @@ def main(argv: list[str]) -> int:
         hook.write_text("#!/bin/sh\nexec python3 \"$(git rev-parse --show-toplevel)/scripts/check_no_grid_data.py\"\n")
         hook.chmod(0o755)
         print(f"Installed {hook}")
+        return 0
+    if "--dir" in argv:
+        i = argv.index("--dir")
+        if i + 1 >= len(argv):
+            print("--dir needs a folder", file=sys.stderr)
+            return 2
+        folder = Path(argv[i + 1]).resolve()
+        if not folder.is_dir():
+            print(f"check_no_grid_data: {folder} is not a folder", file=sys.stderr)
+            return 2
+        paths = sorted(str(f.relative_to(folder)) for f in folder.rglob("*") if f.is_file())
+        bad = violations(paths, root=folder)
+        if bad:
+            print(f"BLOCKED: these files in {folder} look like licensed GRID data:", file=sys.stderr)
+            for p, why in bad:
+                print(f"  {p}  ({why})", file=sys.stderr)
+            return 1
+        print(f"check_no_grid_data: {len(paths)} file(s) in {folder} checked, no GRID data.")
         return 0
     try:
         if "--all" in argv:

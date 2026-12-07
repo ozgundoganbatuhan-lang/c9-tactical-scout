@@ -70,7 +70,7 @@ changed or rejected in its diff and why (one sentence), and the green run.
 ## Numbers
 | | |
 |---|---|
-| Tests | 25 (scaffold) → 36 → 53 → 71 → 77 (trend check) → **79** (display fixes) → **[FOUNDER: count after the three Junie tasks; the task specs add 16 tests, so 95 is expected]** |
+| Tests | 25 (scaffold) → 36 → 53 → 71 → 77 (trend check) → 79 (display fixes) → **84** (hosted static demo + parity with Python) → **[FOUNDER: count after the three Junie tasks; the task specs add 16 tests, so 100 is expected]** |
 | Claude API spend during development | about $0.09 (war-room agent); the engine, the v2 model and the trend check use no LLM |
 | Hold-out rounds the timeout read never saw | 2,432 |
 

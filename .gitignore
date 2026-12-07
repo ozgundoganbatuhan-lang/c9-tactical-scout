@@ -24,3 +24,7 @@ docs/video/draft/
 .idea/usage.statistics.xml
 .idea/dictionaries/
 .idea/tasks.xml
+
+# static judge demo export (rebuilt by scripts/export_static_demo.py) and its Vercel link
+dist/
+.vercel/

@@ -28,6 +28,17 @@ adds **"Less often lately: last 3 maps 8/29 (28%), the 4 before 29/48 (60%) (p=0
 
 ![Trend check on a real card](docs/screenshots/11-trend-check.png)
 
+## Live demo (synthetic data, nothing to install)
+
+**https://c9-tactical-scout.vercel.app**: the full UI (utility placement, Operator profiler, timing, war room with Timeout mode, trend check,
+coach brief, printable report) running in the browser on the **synthetic** dataset of `./run.sh --demo`. Every page
+carries the banner *"Demo on synthetic data. Real GRID results are in the README/video (licensed data, not
+published)."* The GRID data and anything derived from it are not in the bundle; the real numbers are the ones in
+**Proof** below. There is no server and no API key: utility filters and the Timeout read run in the browser as ports of
+the Python engine (`web/static-demo.js`, checked against Python by `tests/test_static_export.py`), everything else is
+precomputed by `scripts/export_static_demo.py`. The Claude agent is off there; war-room answers are labelled
+*Model only · static demo: Claude agent off (no API key)*.
+
 ## Try it in 60 seconds (offline, no API key, nothing to download)
 
 ```bash
@@ -53,7 +64,7 @@ Real matches: clone the official data repo next to this one and run `./run.sh` (
 
 | Claim | Number |
 | --- | --- |
-| Tests | **79** pytest tests, no API call (`./run.sh --test`), incl. recovery of planted tendencies in a synthetic feed in the official schema |
+| Tests | **84** pytest tests, no API call (`./run.sh --test`), incl. recovery of planted tendencies in a synthetic feed in the official schema |
 | Evidence on every card | k/n rounds, 90% Wilson interval, league baseline for the same zone; under 12 observations counts only ("4/8 duels") |
 | Ranking by what is unusual | MIBR's buy-phase Viper wall (76/77) is hidden because every Viper team casts it (426/428); the turret at Pd1 (43/77 vs 27% league) is the top card |
 | Trend check | 405 testable cards, 68 flagged at p <= 0.10 (17% vs about 10% by chance): a flag means "check the latest VOD", never a re-rank |
@@ -101,6 +112,9 @@ Full methodology, the model evaluation protocol and the feature table: [docs/DET
 * [docs/DETAILS.md](docs/DETAILS.md): features, war room (v1 back-off model, v2 model and its hold-out tables, timeout
   read), run options, getting the official data, methodology, test list, layout.
 * [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): the video script. [AI_SHOWCASE.md](AI_SHOWCASE.md): the AI workflow story.
+* Hosted demo: rebuild with `.venv/bin/python scripts/export_static_demo.py`, check with
+  `python3 scripts/check_no_grid_data.py --dir dist/demo` and `.venv/bin/python scripts/check_demo_names.py dist/demo`
+  (real team/player names from the local GRID extracts must not appear), then `cd dist/demo && npx vercel --prod --yes`.
 * Screenshots in `docs/screenshots/` were retaken on 2026-12-05 from the current build: `01`-`05`, `07` (375 px phone),
   `08` (printable report), `09`-`11` on the official GRID data, `06` in synthetic demo mode.
 

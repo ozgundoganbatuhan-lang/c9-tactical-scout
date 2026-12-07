@@ -8,7 +8,7 @@ Three features are deliberately **not built** so that you build them yourself in
 | 2 | Economy context for Operator buys | `junie/op-economy` | 5 | 89 |
 | 3 | Per-round utility order view ("Round order" tab) | `junie/round-order` | 6 | 95 |
 
-Starting point: **79 tests** (`./run.sh --test`). Every prompt below was checked against the code on 5 Dec 2026: file names, functions, fixtures, synthetic ids and the expected counts exist as written. If a count differs on your machine, stop and compare before letting Junie continue.
+Starting point: **84 tests** (`./run.sh --test`). Every prompt below was checked against the code on 5 Dec 2026: file names, functions, fixtures, synthetic ids and the expected counts exist as written. If a count differs on your machine, stop and compare before letting Junie continue.
 
 Plan about 60-90 minutes per task including review. Do them in this order: each one is smaller to review than the next.
 
@@ -30,7 +30,7 @@ Background and acceptance rationale: `docs/JETBRAINS_WORKFLOW.md`. The prompts b
    ```
    Check `git status` shows no `.cache/`, `*.zst` or `*.jsonl` files before that commit. The guard also blocks them.
 5. **File > Open** the folder in PyCharm. Settings > Project > Python Interpreter > Add > Existing > `.venv/bin/python`.
-6. Add a run configuration: Run > Edit Configurations > + > Python tests > pytest, target `tests/`, working directory = project root. Run it. Expect **79 passed**. Screenshot the green run (evidence #1).
+6. Add a run configuration: Run > Edit Configurations > + > Python tests > pytest, target `tests/`, working directory = project root. Run it. Expect **84 passed**. Screenshot the green run (evidence #1).
 7. Open Junie and ask it: `Read .junie/guidelines.md and summarise the project rules.` It must mention: no GRID data in the repo, k/n on every number, run pytest before finishing, and that the trend check is out of scope. Screenshot (evidence #2). If it does not see the file, check Junie's settings for "guidelines" and point it at `.junie/guidelines.md`.
 
 ## For every task: the same loop
@@ -90,13 +90,13 @@ tests/test_server.py, not in conftest.py: copy both into the new file.
 - test_insights_accept_patch: insights.build(..., patch="11.00") returns cards whose
   evidence n never exceeds 48 for side-specific round cards.
 
-Run .venv/bin/python -m pytest -q. All existing 79 tests must still pass.
+Run .venv/bin/python -m pytest -q. All existing 84 tests must still pass.
 ```
 
 Acceptance checks (you, not Junie):
 
 - [ ] `.venv/bin/python -m pytest -q tests/test_patch_filter.py` → 5 passed.
-- [ ] Full suite → **84 passed** (including `tests/test_trend.py`, untouched).
+- [ ] Full suite → **89 passed** (including `tests/test_trend.py`, untouched).
 - [ ] `./run.sh --demo`, open http://127.0.0.1:8765: the Sample section has a patch dropdown "All patches / 11.00 / 11.01"; choosing 11.00 changes the evidence bar from `8 maps · 192 rounds` to `4 maps · 96 rounds · patch 11.00`.
 - [ ] `./run.sh` (real data): MIBR shows real patch values; choosing one changes the card counts.
 - [ ] `python3 scripts/check_no_grid_data.py --all` passes (Junie must not have copied `games.csv` from the data repo).
@@ -155,7 +155,7 @@ Run the full suite. test_operator_profiler_recovers_spot_and_timing must still p
 
 Acceptance checks:
 
-- [ ] `tests/test_op_economy.py` → 5 passed. Full suite → **89 passed**.
+- [ ] `tests/test_op_economy.py` → 5 passed. Full suite → **94 passed**.
 - [ ] `tests/test_analytics.py::test_operator_profiler_recovers_spot_and_timing` still passes with its original tolerances.
 - [ ] `tests/test_igl.py` and `tests/test_igl_ml.py` still pass. This task changes the synthetic buy values (rounds 2 and 14 become half-buys), which the war-room models read. If one of them fails, paste the output into Junie with: `The synthetic economy change broke this IGL test. Explain why before changing anything.` Accept a test change only if the old assertion depended on every synthetic round being a full buy; write that down.
 - [ ] Demo: Operator tab shows "Op by buy type"; the eco row reads `0/…`.
@@ -210,7 +210,7 @@ Run the full suite.
 
 Acceptance checks:
 
-- [ ] `tests/test_sequence.py` → 6 passed. Full suite → **95 passed**.
+- [ ] `tests/test_sequence.py` → 6 passed. Full suite → **100 passed**.
 - [ ] Demo: the "Round order" tab lists 40 rows for Opponent Alpha on defense; hovering a dot shows time, ability and player; with "Both" selected the hint appears and the browser network tab shows no `/api/sequence` call.
 - [ ] The War room tab still works in both modes (Before the match, Timeout): Junie adds a tab next to it and must not break it.
 - [ ] Real data: MIBR, Icebox, Attack. Read the top opener out loud. If it starts with a buy-phase ability, the `t >= 0` rule was not applied: reject.
@@ -220,10 +220,10 @@ Acceptance checks:
 
 ## After the three tasks (about 45 min)
 
-1. Run the full suite in PyCharm: **95 passed**. Screenshot.
+1. Run the full suite in PyCharm: **100 passed**. Screenshot.
 2. `AI_SHOWCASE.md`: fill the JetBrains rows of the timeline (one per task: prompt, plan, what you corrected, tests added) and the "three moments".
-3. `SUBMISSION.md`: fill "Tooling explanation" (PyCharm: what you did in the IDE; Junie: the three features, tests added, what you changed in its diffs), add the JetBrains tags to "Built with", update the test count in "How we built it" and "Validation" from 79 to the real number.
-4. `README.md`: test count in "Tests" (79 → real number) and the three features in the Features table.
+3. `SUBMISSION.md`: fill "Tooling explanation" (PyCharm: what you did in the IDE; Junie: the three features, tests added, what you changed in its diffs), add the JetBrains tags to "Built with", update the test count in "How we built it" and "Validation" from 84 to the real number.
+4. `README.md`: test count in "Tests" (84 → real number) and the three features in the Features table.
 5. `docs/DEMO_SCRIPT.md` and `docs/video/narration.txt`: replace the bracketed JetBrains line with what you really used.
 6. Commit `.idea/` (without `workspace.xml`) and `.junie/`.
 7. State the split plainly everywhere: "Initial version, war room, timeout read and trend check: Claude Code. Patch filter, Op buy economy, round order view: Junie in PyCharm, reviewed by me."
