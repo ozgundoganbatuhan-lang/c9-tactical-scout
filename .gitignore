@@ -28,3 +28,6 @@ docs/video/draft/
 # static judge demo export (rebuilt by scripts/export_static_demo.py) and its Vercel link
 dist/
 .vercel/
+
+# final video renders (local only; uploaded to YouTube, not committed)
+docs/video/final/
